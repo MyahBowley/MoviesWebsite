@@ -1,5 +1,6 @@
-import MovieCard from "../components/MovieCard"
 import {useState} from "react"
+import MovieCard from "../components/MovieCard"
+import "../css/Home.css";
 
 function Home() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -11,7 +12,7 @@ function Home() {
         {id: 4, title: "Spider-Man", release_date: "2020"},
         {id: 5, title: "MLP", release_date: "2020"},
         {id: 6, title: "POTO", release_date: "2020"},
-    ]
+    ];
 
     const handleSearch = (e) => {
         e.preventDefault() // Prevents default behavior to erase text in search bar when you click button

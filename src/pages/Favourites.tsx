@@ -1,3 +1,5 @@
+import "../css/Favourites.css";
+
 function Favourite() {
 
     return <div className="favourites-empty">

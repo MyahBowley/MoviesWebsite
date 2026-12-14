@@ -1,3 +1,5 @@
+import "../css/MovieCard.css";
+
 function MovieCard({ movie }) { // Accepting a movie object prop
 
     function onFavouriteClick() {
