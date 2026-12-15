@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Favourites from "./pages/Favourites";
 import {Routes, Route} from "react-router-dom";
 import NavBar from "./components/NavBar";
+import Movie from "./pages/MovieDetail";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />}/> 
           <Route path="/favourites" element={<Favourites />}/>
+          <Route path="/movie/:id" element={<Movie />}/>
         </Routes>
       </main>
     </div>

@@ -1,18 +1,33 @@
-import {useState} from "react"
+import {useState, useEffect} from "react"
+
+import {getAllMovies, getMovieById} from "../services/api.js"
 import MovieCard from "../components/MovieCard"
 import "../css/Home.css";
 
 function Home() {
     const [searchQuery, setSearchQuery] = useState("");
+    // useState: We only want to fetch the movies once, not every time the component re-renders.
+    const [movies, setMovies] = useState([]);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true); // set to true because we start loading when the page loads
 
-    const movies = [
-        {id: 1, title: "John Wick", release_date: "2020"},
-        {id: 2, title: "Terminator", release_date: "2020"},
-        {id: 3, title: "The Matrix", release_date: "2020"},
-        {id: 4, title: "Spider-Man", release_date: "2020"},
-        {id: 5, title: "MLP", release_date: "2020"},
-        {id: 6, title: "POTO", release_date: "2020"},
-    ];
+    // whatever is in the dependency array [], if its been changed since the last time we re-rendered, we'll run useEffect. Since it's empty, it only renders one time when this component is rendered.
+    useEffect(() => {
+        const loadAllMovies = async () => {
+            try {
+                const allMovies = await getAllMovies();
+                setMovies(allMovies);
+                console.log(movies);
+            } catch (error) {
+                console.log(error);
+                setError("Failed to load movies...");
+            }
+            finally {
+                setLoading(false); // no longer loading
+            }
+        }
+        loadAllMovies()
+    }, [])
 
     const handleSearch = (e) => {
         e.preventDefault() // Prevents default behavior to erase text in search bar when you click button
