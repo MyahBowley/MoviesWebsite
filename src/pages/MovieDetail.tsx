@@ -30,6 +30,7 @@ function MovieDetail() {
             <div>
                 <h1>{movie.title}</h1>
 
+                <br />
                 <p>{movie.description}</p>
 
                 <br />
@@ -58,18 +59,18 @@ function MovieDetail() {
 
 
         <div className="reviews-section">
-        <h2>Reviews</h2>
+            <h2>Reviews</h2>
 
-            {movie.reviews?.length > 0 ? (
-                movie.reviews.map((review) => (
-                    <ReviewCard
-                        key={review.id}
-                        review={review}
-                    />
-                ))
-            ) : (
-                <p>No reviews available.</p>
-            )}
+                {movie.reviews?.length > 0 ? (
+                    movie.reviews.map((review) => (
+                        <ReviewCard
+                            key={review.id}
+                            review={review}
+                        />
+                    ))
+                ) : (
+                    <p>No reviews available.</p>
+                )}
         </div>
 
         </div>
