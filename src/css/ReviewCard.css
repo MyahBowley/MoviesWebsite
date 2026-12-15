@@ -1,0 +1,40 @@
+.review-card {
+    background-color: #1A1A1A;
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+    max-width: 500px;
+}
+
+.review-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.review-rating {
+    margin: 0;
+    color: #f59e0b;
+    font-size: 1.1rem;
+}
+
+.review-author {
+    color: #666;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.review-description {
+    margin: 0;
+    line-height: 1.6;
+    color: #ffffff;
+}

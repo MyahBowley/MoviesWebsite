@@ -4,6 +4,14 @@
   gap: 20px; 
 }
 
+.reviews-section { /* New */
+    margin-top: 2rem;
+}
+
+.reviews-section h2 { /* New */
+    margin-bottom: 1rem;
+}
+
 /* Stack into one column for mobile */
 @media (max-width: 768px) {
   .two-column-grid {

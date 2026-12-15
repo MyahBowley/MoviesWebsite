@@ -1,4 +1,5 @@
 import "../css/MovieDetails.css";
+import "../css/ReviewCard.css";
 // import Detail from "../components/Detail.js"
 import ReviewCard from "../components/ReviewCard.tsx"
 import { useParams } from "react-router-dom";
@@ -38,6 +39,12 @@ function MovieDetail() {
                 <p><strong>Release Date: </strong>{movie.releaseDate}</p>
                 <p><strong>Runtime: </strong>{movie.runtime} minutes</p>
                 <p><strong>Genre: </strong>{movie.genre.title}</p>
+
+                <br />
+                <button className="favourite-btn">
+                    Favourite ❤︎
+                </button>
+        
             </div>
 
             <div>
@@ -50,11 +57,10 @@ function MovieDetail() {
         </div>
 
 
-        <div>
-            <br />
-            <h2>Reviews</h2>
-            
-            {movie.reviews && movie.reviews.length > 0 ? (
+        <div className="reviews-section">
+        <h2>Reviews</h2>
+
+            {movie.reviews?.length > 0 ? (
                 movie.reviews.map((review) => (
                     <ReviewCard
                         key={review.id}
